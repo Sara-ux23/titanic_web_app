@@ -1,0 +1,147 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Page Background (Transparent + Lunic) ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+
+  /* lunic / moon glow background */
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 180, 255, 0.18),
+    rgba(0, 20, 40, 0.95)
+  );
+}
+
+/* ===== Main Container (KEEP THIS) ===== */
+.card {
+  width: 420px;
+  padding: 30px;
+  border-radius: 18px;
+
+  /* dark glass look */
+  background: linear-gradient(
+    180deg,
+    rgba(10, 25, 47, 0.96),
+    rgba(2, 12, 27, 0.96)
+  );
+
+  /* lunic glow */
+  box-shadow:
+    0 0 30px rgba(0, 180, 255, 0.35),
+    0 0 60px rgba(0, 120, 255, 0.25);
+
+  border: 1px solid rgba(0, 180, 255, 0.25);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+
+  /* subtle floating glow */
+  animation: glow 4s ease-in-out infinite alternate;
+}
+
+/* ===== Inputs & Select ===== */
+.card input,
+.card select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 180, 255, 0.3);
+  border-radius: 8px;
+
+  color: #fff;
+  outline: none;
+}
+
+/* ===== Input Focus ===== */
+.card input:focus,
+.card select:focus {
+  border-color: #00c8ff;
+  box-shadow: 0 0 12px rgba(0, 200, 255, 0.6);
+}
+
+/* ===== Select Options ===== */
+.card select option {
+  background: #0a1930;
+  color: #fff;
+  padding: 8px;
+}
+
+.card select option:hover {
+  background: #00c8ff;
+  color: #000;
+}
+
+.card select option:checked {
+  background: linear-gradient(#00c8ff, #00c8ff);
+  color: #000;
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.8);
+}
+
+/* ===== Labels ===== */
+.card label {
+  color: #cfefff;
+  font-size: 14px;
+}
+
+/* ===== Button ===== */
+.card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+
+  background: linear-gradient(
+    90deg,
+    #00b4ff,
+    #008cff
+  );
+
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ===== Button Hover ===== */
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.85);
+}
+
+/* ===== Result Text ===== */
+.result {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ===== Glow Animation ===== */
+@keyframes glow {
+  from {
+    box-shadow:
+      0 0 25px rgba(0, 180, 255, 0.35),
+      0 0 45px rgba(0, 120, 255, 0.25);
+  }
+  to {
+    box-shadow:
+      0 0 45px rgba(0, 200, 255, 0.6),
+      0 0 80px rgba(0, 120, 255, 0.45);
+  }
+}

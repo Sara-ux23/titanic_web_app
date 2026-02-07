@@ -1,0 +1,9 @@
+name: titanic_web_app
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - flask
+  - pandas
+  - scikit-learn
+  - pip

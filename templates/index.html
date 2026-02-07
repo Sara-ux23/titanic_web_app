@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Titanic Survival Prediction</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Link your CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="card">
+        <h2 style="text-align:center; color:#00c8ff; margin-bottom:20px;">
+            🚢 Titanic Survival Prediction
+        </h2>
+
+        <form action="/predict" method="POST">
+
+            <label>Pclass</label>
+            <select name="pclass" required>
+                <option value="1">1st Class</option>
+                <option value="2">2nd Class</option>
+                <option value="3">3rd Class</option>
+            </select>
+
+            <label>Sex</label>
+            <select name="sex" required>
+                <option value="1">Female</option>
+                <option value="0">Male</option>
+            </select>
+
+            <label>Age</label>
+            <input type="number" name="age" step="0.1" required>
+
+            <label>Siblings / Spouse (SibSp)</label>
+            <input type="number" name="sibsp" required>
+
+            <label>Parents / Children (Parch)</label>
+            <input type="number" name="parch" required>
+
+            <label>Fare</label>
+            <input type="number" name="fare" step="0.01" required>
+
+            <label>Embarked</label>
+            <select name="embarked" required>
+                <option value="0">Cherbourg</option>
+                <option value="1">Queenstown</option>
+                <option value="2">Southampton</option>
+            </select>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
